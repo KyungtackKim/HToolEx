@@ -29,6 +29,10 @@ public enum ModelTypes {
     Et = 30,
     [Description("BT")]
     Bt = 32,
+    [Description("ADE")]
+    Ade = 35,
+    [Description("ADT")]
+    Adt = 36,
 
     // Mountz 모델 코드
     // Mountz model codes
