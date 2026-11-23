@@ -110,21 +110,22 @@ public class HcRtu : IHComm {
     ///     Close device
     /// </summary>
     public void Close() {
-        // try catch
+        // guard: port close may throw when the USB-serial device has already been removed
         try {
             // check process timer
-            if (ProcessTimer.Enabled)
+            if (ProcessTimer is { Enabled: true })
                 // stop timer
                 IsStopTimer = true;
             // close
             Port.Close();
+        } catch (Exception ex) {
+            // port is already gone (device removed) — continue to raise the closed state
+            Console.WriteLine(ex.Message);
+        } finally {
             // reset event
             Port.DataReceived -= PortOnDataReceived;
-            // connection changed event
+            // connection changed event (always raised so the owner leaves the connected state)
             ConnectedMsg?.Invoke(false);
-        } catch (Exception ex) {
-            // console
-            Console.WriteLine(ex.Message);
         }
     }
 
