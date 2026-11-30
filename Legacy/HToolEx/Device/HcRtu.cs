@@ -124,8 +124,14 @@ public class HcRtu : IHComm {
         } finally {
             // reset event
             Port.DataReceived -= PortOnDataReceived;
-            // connection changed event (always raised so the owner leaves the connected state)
-            ConnectedMsg?.Invoke(false);
+            // guard: a subscriber failure must not escape the close path (it was caught before the move to finally)
+            try {
+                // connection changed event (always raised so the owner leaves the connected state)
+                ConnectedMsg?.Invoke(false);
+            } catch (Exception ex) {
+                // subscriber threw while handling the closed state — keep the close path alive
+                Console.WriteLine(ex.Message);
+            }
         }
     }
 

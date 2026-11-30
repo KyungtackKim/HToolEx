@@ -153,6 +153,15 @@ public class HCommProEx {
                 ProcessTimer.Start();
                 // set connection state
                 CommState = ConnectionStateTypes.Connected;
+                // check the session is still open (a close during the ftp connection or before the
+                // subscription above raises no session event, so it would stay connected forever)
+                if (!Session.IsConnected) {
+                    // release the half-open connection and raise the closed state
+                    Disconnect();
+                    // result
+                    return false;
+                }
+
                 // connection changed event
                 ConnectionState?.Invoke(true);
                 // result
