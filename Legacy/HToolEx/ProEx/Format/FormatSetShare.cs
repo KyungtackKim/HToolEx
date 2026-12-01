@@ -43,8 +43,8 @@ public class FormatSetShare {
         CheckSum = values.Sum(x => x);
         // get revision.0 information
         FtpServer       = Convert.ToInt32(bin.ReadByte());
-        FtpUserName     = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        FtpPassword     = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+        FtpUserName     = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        FtpPassword     = ConvertValues.ToAsciiString(bin.ReadBytes(128));
         BackupData      = Convert.ToInt32(bin.ReadByte());
         BackupDataIp    = $"{bin.ReadByte()}.{bin.ReadByte()}.{bin.ReadByte()}.{bin.ReadByte()}";
         BackupDataPort  = Convert.ToInt32(bin.ReadUInt16());

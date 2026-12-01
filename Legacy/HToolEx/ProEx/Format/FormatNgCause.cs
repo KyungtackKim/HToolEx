@@ -48,7 +48,7 @@ public class FormatNgCause {
         // check comment count
         for (var i = 0; i < CommentCount[revision]; i++)
             // add comment
-            Comment.Add(Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0'));
+            Comment.Add(ConvertValues.ToAsciiString(bin.ReadBytes(128)));
     }
 
     /// <summary>

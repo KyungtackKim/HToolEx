@@ -76,7 +76,7 @@ public class FormatSetLog {
         for (var i = DataFieldCount[0]; i < DataFieldCount[1]; i++)
             // set data field
             DataField[i] = Convert.ToInt32(bin.ReadByte());
-        UsbLabel = Encoding.ASCII.GetString(bin.ReadBytes(16)).TrimEnd('\0');
+        UsbLabel = ConvertValues.ToAsciiString(bin.ReadBytes(16));
         // check revision.2 information
         if (revision < 2)
             return;

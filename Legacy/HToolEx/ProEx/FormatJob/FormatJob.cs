@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Text;
+using HToolEx.Util;
 using JetBrains.Annotations;
 
 namespace HToolEx.ProEx.FormatJob;
@@ -223,7 +224,7 @@ public class FormatJob {
         using var bin = new BinaryReader(stream);
 
         // get signature
-        var sign = Encoding.ASCII.GetString(bin.ReadBytes(8)).TrimEnd('\0');
+        var sign = ConvertValues.ToAsciiString(bin.ReadBytes(8));
         // check signature
         if (sign != Signature)
             return false;
@@ -236,7 +237,7 @@ public class FormatJob {
         // job index
         Index = bin.ReadInt32() + 1;
         // job name
-        Name = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+        Name = ConvertValues.ToAsciiString(bin.ReadBytes(128));
         // total step
         CountOfStep = bin.ReadInt32();
         // total screw

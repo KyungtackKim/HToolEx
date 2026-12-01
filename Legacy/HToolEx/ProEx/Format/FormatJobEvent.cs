@@ -1,6 +1,5 @@
 ﻿using System.ComponentModel;
 using System.Globalization;
-using System.Text;
 using HToolEx.ProEx.Type;
 using HToolEx.Util;
 using JetBrains.Annotations;
@@ -53,7 +52,7 @@ public class FormatJobEvent {
         using var bin = new BinaryReaderBigEndian(stream);
 
         // get date-time text
-        var dateText = Encoding.ASCII.GetString(bin.ReadBytes(20)).TrimEnd('\0');
+        var dateText = ConvertValues.ToAsciiString(bin.ReadBytes(20));
         // convert date-time
         if (DateTime.TryParseExact(dateText, "yyyy-MM-dd HH:mm:ss",
                 new CultureInfo("en-US"), DateTimeStyles.AssumeLocal, out var dateTime)) {
@@ -69,12 +68,12 @@ public class FormatJobEvent {
             // set event type
             EventType = (JobEventTypes)eventType;
         JobNo          = bin.ReadUInt16();
-        JobName        = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+        JobName        = ConvertValues.ToAsciiString(bin.ReadBytes(128));
         TotalJobScrews = bin.ReadUInt16();
         JobScrews      = bin.ReadUInt16();
         TotalStepCount = bin.ReadUInt16();
         StepNo         = bin.ReadUInt16();
-        StepName       = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+        StepName       = ConvertValues.ToAsciiString(bin.ReadBytes(128));
         // get step type value
         var stepType = bin.ReadByte();
         // check defined unit
@@ -84,22 +83,22 @@ public class FormatJobEvent {
         TotalStepScrews = bin.ReadUInt16();
         StepScrews      = bin.ReadUInt16();
 #if NOT_USE
-        Barcode = Encoding.ASCII.GetString(bin.ReadBytes(64)).TrimEnd('\0');
+        Barcode = ConvertValues.ToAsciiString(bin.ReadBytes(64));
 #else
         // set ids
-        IdName1 = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        Id1     = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        IdName2 = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        Id2     = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        IdName3 = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        Id3     = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        IdName4 = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        Id4     = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        IdName5 = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        Id5     = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        IdName6 = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        Id6     = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        NgCause = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+        IdName1 = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        Id1     = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        IdName2 = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        Id2     = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        IdName3 = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        Id3     = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        IdName4 = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        Id4     = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        IdName5 = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        Id5     = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        IdName6 = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        Id6     = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        NgCause = ConvertValues.ToAsciiString(bin.ReadBytes(128));
 #endif
         Id = bin.ReadUInt32();
     }

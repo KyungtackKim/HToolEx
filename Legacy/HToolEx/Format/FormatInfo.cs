@@ -1,5 +1,4 @@
 ﻿using System.Globalization;
-using System.Text;
 using HToolEx.Util;
 using JetBrains.Annotations;
 
@@ -22,11 +21,11 @@ public class FormatInfo {
         // set information
         DriverId         = bin.ReadInt16();
         DriverNo         = bin.ReadInt16();
-        DriverName       = Encoding.ASCII.GetString(bin.ReadBytes(32)).TrimEnd('\0');
-        DriverSerial     = Encoding.ASCII.GetString(bin.ReadBytes(10)).TrimEnd('\0');
+        DriverName       = ConvertValues.ToAsciiString(bin.ReadBytes(32));
+        DriverSerial     = ConvertValues.ToAsciiString(bin.ReadBytes(10));
         ControllerNo     = bin.ReadInt16();
-        ControllerName   = Encoding.ASCII.GetString(bin.ReadBytes(32)).TrimEnd('\0');
-        ControllerSerial = Encoding.ASCII.GetString(bin.ReadBytes(10)).TrimEnd('\0');
+        ControllerName   = ConvertValues.ToAsciiString(bin.ReadBytes(32));
+        ControllerSerial = ConvertValues.ToAsciiString(bin.ReadBytes(10));
         Firmware         = $"{bin.ReadInt16()}.{bin.ReadInt16()}.{bin.ReadInt16()}";
         if (DateTime.TryParseExact($"{bin.ReadInt16():D4}-{bin.ReadByte():D2}-{bin.ReadByte():D2}",
                 "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date))

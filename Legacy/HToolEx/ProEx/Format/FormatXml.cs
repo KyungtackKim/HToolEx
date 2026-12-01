@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel;
-using System.Text;
 using HToolEx.Util;
 using JetBrains.Annotations;
 
@@ -37,8 +36,8 @@ public class FormatXml {
         // set check sum
         CheckSum = values.Sum(x => x);
         // get revision.0 values
-        Version     = Encoding.ASCII.GetString(bin.ReadBytes(8)).TrimEnd('\0');
-        ReleaseDate = Encoding.ASCII.GetString(bin.ReadBytes(12)).TrimEnd('\0');
+        Version     = ConvertValues.ToAsciiString(bin.ReadBytes(8));
+        ReleaseDate = ConvertValues.ToAsciiString(bin.ReadBytes(12));
     }
 
     /// <summary>

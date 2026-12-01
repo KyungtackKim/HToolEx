@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel;
-using System.Text;
 using HToolEx.Util;
 using JetBrains.Annotations;
 
@@ -44,7 +43,7 @@ public class FormatSetBarcode {
         // get revision.0 information
         Tool     = Convert.ToInt32(bin.ReadByte());
         Enable   = Convert.ToInt32(bin.ReadByte());
-        FilePath = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+        FilePath = ConvertValues.ToAsciiString(bin.ReadBytes(128));
     }
 
     /// <summary>

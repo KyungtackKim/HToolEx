@@ -48,7 +48,7 @@ public class FormatSetIoToolName {
         // check tool count
         for (var i = 0; i < ToolCount[revision]; i++)
             // add tool
-            IoTools.Add(new FormatToolInfo(Encoding.ASCII.GetString(bin.ReadBytes(32)).TrimEnd('\0')));
+            IoTools.Add(new FormatToolInfo(ConvertValues.ToAsciiString(bin.ReadBytes(32))));
     }
 
     /// <summary>

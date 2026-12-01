@@ -1,6 +1,7 @@
 ﻿using System.Text;
 using HToolEx.ProEx.Format;
 using HToolEx.ProEx.Type;
+using HToolEx.Util;
 using JetBrains.Annotations;
 
 namespace HToolEx.ProEx.FormatJob;
@@ -89,7 +90,7 @@ public sealed class FormatStepOutput : FormatStep {
             // set type
             Type = (JobStepTypes)type;
         // set step name
-        Name = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+        Name = ConvertValues.ToAsciiString(bin.ReadBytes(128));
 
         // check port count
         for (var i = 0; i < FormatSetInOut.Port; i++)

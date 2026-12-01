@@ -35,7 +35,7 @@ public class FormatBarcode {
         // reserved
         bin.ReadBytes(6);
         // read barcode
-        Barcode = Encoding.ASCII.GetString(bin.ReadBytes(64)).TrimEnd('\0');
+        Barcode = ConvertValues.ToAsciiString(bin.ReadBytes(64));
     }
 
     /// <summary>

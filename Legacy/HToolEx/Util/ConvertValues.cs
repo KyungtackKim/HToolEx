@@ -202,4 +202,18 @@ public static class ConvertValues {
     public static string ToString(byte[] items) {
         return Encoding.ASCII.GetString(items).Replace("\0", string.Empty);
     }
+
+    /// <summary>
+    ///     Convert a fixed-length ascii text field to a string, cut at the first zero.
+    ///     The device ends a text field with a zero and can leave bytes of an older, longer value
+    ///     after it (e.g. a renamed job), so trimming only the trailing zeros keeps those bytes in the text
+    /// </summary>
+    /// <param name="items">text field bytes</param>
+    /// <returns>text before the first zero, the whole field when it has no zero</returns>
+    public static string ToAsciiString(byte[] items) {
+        // find the zero that ends the text
+        var end = Array.IndexOf(items, (byte)0);
+        // decode the text before the zero
+        return Encoding.ASCII.GetString(items, 0, end < 0 ? items.Length : end);
+    }
 }

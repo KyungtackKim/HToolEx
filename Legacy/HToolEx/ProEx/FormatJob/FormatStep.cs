@@ -1,5 +1,6 @@
 ﻿using System.Text;
 using HToolEx.ProEx.Type;
+using HToolEx.Util;
 using JetBrains.Annotations;
 
 namespace HToolEx.ProEx.FormatJob;
@@ -37,7 +38,7 @@ public class FormatStep {
             // set type
             Type = (JobStepTypes)type;
         // set step name
-        Name = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+        Name = ConvertValues.ToAsciiString(bin.ReadBytes(128));
 
         // create values and data
         Values = new byte[Size[revision]];
@@ -163,6 +164,6 @@ public class FormatStep {
             // set type
             Type = (JobStepTypes)type;
         // set step name
-        Name = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+        Name = ConvertValues.ToAsciiString(bin.ReadBytes(128));
     }
 }

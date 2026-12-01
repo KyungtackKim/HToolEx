@@ -63,28 +63,29 @@ A comprehensive C# MODBUS communication library suite for HANTAS industrial torq
 
 ```
 HTool.sln
-├── HTool/              # Core MODBUS communication library (v1.1.21)
-│   ├── Device/         # Communication implementations (ITool, HcRtu, HcTcp)
-│   ├── Data/           # Received data containers
-│   ├── Format/         # Message parsing classes
-│   ├── Type/           # Enumeration definitions
-│   └── Util/           # Utilities (KeyedQueue, RingBuffer, Utils)
-│
-├── HToolEx/            # Extended features library (v1.1.18-beta.8)
-│   ├── Device/         # Extended device implementations
-│   ├── ProEx/          # Professional Extended features
-│   │   ├── Manager/    # ToolManager, SessionManager, FtpManager
-│   │   ├── Format/     # ProX message formats
-│   │   └── FormatJob/  # Job/Recipe definitions
-│   └── Localization/   # Multi-language resources
-│
-├── HToolEz/            # EZTorQ-III dedicated library (v0.0.14)
+├── HTool.Core/         # Shared utilities and domain types (v2.0.0-beta.2, .NET 8.0)
+├── HTool.Format/       # Device data parsing (v2.0.0-beta.2, .NET 8.0)
+├── HTool/              # Unified MODBUS RTU/TCP + ParaMon-Pro X library (v2.0.0-beta.2)
+├── HToolEz/            # EZTorQ-III dedicated library (v0.0.20)
 │   ├── Device/         # EZTorQ device helpers
 │   ├── Format/         # Calibration data formats
 │   └── Type/           # EZTorQ type definitions
+├── Tester/             # xUnit tests for HTool.Core, HTool.Format, HTool
+├── ToolSample/         # WPF demo app (.NET 10.0)
+├── ToolRunner/         # WPF tool runner app (.NET 10.0)
 │
-├── HComm/              # Legacy communication library (.NET Standard 2.0)
-└── HCommEz/            # Legacy EZTorQ library (.NET Standard 2.0)
+└── Legacy/
+    ├── HToolEx/        # ParaMon-Pro X library used by ParaMon 4 (v1.1.30)
+    │   ├── Device/     # Extended device implementations
+    │   ├── ProEx/      # Professional Extended features
+    │   │   ├── Manager/    # ToolManager, SessionManager, FtpManager
+    │   │   ├── Format/     # ProX message formats
+    │   │   └── FormatJob/  # Job/Recipe definitions
+    │   ├── Util/       # ConvertValues, BinaryReaderBigEndian, EnumUtil
+    │   └── Localization/   # Multi-language resources
+    ├── HToolLegacy/    # HTool v1 archive (v1.1.28)
+    ├── HComm/          # Legacy communication library (.NET Standard 2.0)
+    └── HCommEz/        # Legacy EZTorQ library (.NET Standard 2.0)
 ```
 
 ## Requirements
@@ -96,13 +97,13 @@ HTool.sln
 ### Key Dependencies
 
 **HTool**:
-- FluentFTP (v53.0.2)
-- System.IO.Ports (v10.0.3)
+- FluentFTP (v54.2.0)
+- System.IO.Ports (v10.0.8)
 
 **HToolEx**:
-- FluentFTP (v49.0.1)
-- JetBrains.Annotations (v2025.2.2)
-- SuperSimpleTcp, System.IO.Ports
+- FluentFTP (v53.0.2)
+- JetBrains.Annotations (v2025.2.4)
+- SuperSimpleTcp (v3.0.23), System.IO.Ports (v10.0.5)
 
 **HToolEz**:
 - System.IO.Ports (v9.0.10)
@@ -134,7 +135,7 @@ dotnet build HTool.sln -c Release
 
 # Create NuGet packages
 dotnet pack HTool/HTool.csproj -c Release
-dotnet pack HToolEx/HToolEx.csproj -c Release
+dotnet pack Legacy/HToolEx/HToolEx.csproj -c Release
 ```
 
 ## Quick Start
@@ -643,7 +644,7 @@ dotnet build HTool.sln
 
 # Build specific project in Release mode
 dotnet build HTool/HTool.csproj -c Release
-dotnet build HToolEx/HToolEx.csproj -c Release
+dotnet build Legacy/HToolEx/HToolEx.csproj -c Release
 dotnet build HToolEz/HToolEz.csproj -c Release
 
 # Clean build artifacts
@@ -654,7 +655,7 @@ dotnet restore HTool.sln
 
 # Create NuGet packages
 dotnet pack HTool/HTool.csproj -c Release
-dotnet pack HToolEx/HToolEx.csproj -c Release
+dotnet pack Legacy/HToolEx/HToolEx.csproj -c Release
 ```
 
 ### Project Settings
@@ -974,13 +975,14 @@ Contributions to improve the project are welcome!
 ## Version History
 
 ### HTool
-- **v1.1.21** (current): Latest stable version
+- **v2.0.0-beta.2** (current): Unified RTU/TCP + ParaMon-Pro X library (with HTool.Core, HTool.Format)
+- v1.1.28: last v1 release, archived as Legacy/HToolLegacy
 
 ### HToolEx
-- **v1.1.18-beta.8** (current): Includes ProEx features, beta version
+- **v1.1.30** (current): Device text fields are cut at the first NUL, so bytes an older name left after it no longer stay in job, step, event and setting names
 
 ### HToolEz
-- **v0.0.14** (current): Initial EZTorQ-III version
+- **v0.0.20** (current): EZTorQ-III library
 
 See release notes for each project for detailed change history.
 

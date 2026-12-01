@@ -42,8 +42,8 @@ public class FormatSetNetwork {
         // set check sum
         CheckSum = values.Sum(x => x);
         // get revision.0 information
-        Ssid          = Encoding.ASCII.GetString(bin.ReadBytes(32)).TrimEnd('\0');
-        Password      = Encoding.ASCII.GetString(bin.ReadBytes(32)).TrimEnd('\0');
+        Ssid          = ConvertValues.ToAsciiString(bin.ReadBytes(32));
+        Password      = ConvertValues.ToAsciiString(bin.ReadBytes(32));
         BandBy5G      = Convert.ToInt32(bin.ReadByte());
         CountryType   = Convert.ToInt32(bin.ReadByte());
         ManualChannel = Convert.ToInt32(bin.ReadByte());

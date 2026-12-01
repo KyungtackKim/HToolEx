@@ -55,7 +55,7 @@ HTool.sln
 ├── Tester/                   # xUnit 테스트 프로젝트 (HTool.Core, HTool.Format, HTool 대상)
 ├── ToolSample/               # WPF 데모 앱 (.NET 10.0, CommunityToolkit.Mvvm + LiveChartsCore)
 └── Legacy/
-    ├── HToolEx/              # PRO X 장비 지원, ParaMon 4에서 사용 중 (v1.1.18, 레거시 전환 예정)
+    ├── HToolEx/              # PRO X 장비 지원, ParaMon 4에서 사용 중 (v1.1.30, 레거시 전환 예정)
     ├── HToolLegacy/          # HTool v1 아카이브 (신규 개발 금지)
     ├── HComm/                # 구버전 한타스 툴 지원 (.NET Standard 2.0, legacy)
     └── HCommEz/              # 구버전 한타스 토크미터 지원 (.NET Standard 2.0, legacy)
@@ -133,8 +133,11 @@ ParaMon-Pro X 게이트웨이를 통한 다중 툴 관리 라이브러리. ParaM
   - `ProEx.Format`: ProX-specific message formats (19+ format classes)
   - `ProEx.FormatJob`: Job/recipe definitions with step types
 - `HToolEx.Localization`: Multi-language support (EN, DE, ES, FR)
+- `HToolEx.Util`: ConvertValues (`ToAsciiString` — 장비 고정 길이 문자열 필드 디코딩), BinaryReaderBigEndian, EnumUtil
 
-**Dependencies**: FluentFTP (49.0.1), JetBrains.Annotations (2025.2.4)
+**Dependencies**: FluentFTP (53.0.2), JetBrains.Annotations (2025.2.4), SuperSimpleTcp (3.0.23), System.IO.Ports (10.0.5)
+
+**배포**: `GeneratePackageOnBuild`로 `dotnet build -c Release` 시 `Legacy/HToolEx/bin/Release/HToolEx.<버전>.nupkg`가 생성되며, 이 폴더가 개발 PC의 로컬 NuGet 피드(`HToolEx(Legacy)`)다. 버전은 csproj의 `Version`/`PackageVersion`을 함께 올린다. 같은 버전으로 다시 빌드하면 소비 프로젝트는 `%USERPROFILE%\.nuget\packages\htoolex\<버전>` 캐시를 계속 쓰므로 그 폴더를 지워야 반영된다.
 
 ### HToolEz (EZTorQ-III Library)
 
@@ -311,6 +314,10 @@ Categories: Packet, Connection, Pipeline, KeepAlive, Pro, Ftp, Error
 **Threading**: Timer-based processing (System.Timers.Timer, 50ms for direct / 100ms for PRO X), KeyedQueue with Lock-based synchronization, volatile immutable swap for tool lists.
 
 **Memory**: ArrayPool<byte> for receive buffers, ReadOnlySpan<byte> for zero-copy parsing, IDisposable pattern for cleanup.
+
+**장비 문자열 필드**: PRO X 펌웨어는 고정 길이 ASCII 필드(Job·Step 이름, 도구 이름, 이미지 경로 등)를 이름 변경할 때 새 값과 NUL만 쓰고 이전 값의 뒷부분을 남긴다(예: `"A\0B"`). 따라서 문자열은 **첫 NUL에서 잘라** 읽는다. `TrimEnd('\0')`처럼 끝의 NUL만 지우면 잔여 바이트가 이름에 남고, 그 이름으로 만든 FTP 경로를 장비가 NUL에서 잘라 확장자 없는 파일이 생긴다(HANTAS SHARE #89771).
+- Legacy/HToolEx: `ConvertValues.ToAsciiString(bin.ReadBytes(n))` 사용 (1.1.30에서 전체 적용)
+- HTool v2: `TextFormat.DecodeAscii`, `BinarySpanReader.ReadAsciiString`, `HTool.Format/Pro/Job`의 `TrimEnd('\0')`가 아직 끝의 NUL만 제거한다 — 알려진 미수정 문제
 
 ## Development Workflow
 
