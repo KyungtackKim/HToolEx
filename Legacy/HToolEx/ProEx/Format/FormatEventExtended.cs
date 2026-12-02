@@ -1,5 +1,4 @@
 ﻿using System.Globalization;
-using System.Text;
 using HToolEx.Format;
 using HToolEx.Type;
 using HToolEx.Util;
@@ -98,7 +97,7 @@ public class FormatEventExtended : FormatEvent {
             return;
 
         // get date-time text
-        var dateText = Encoding.ASCII.GetString(bin.ReadBytes(20)).TrimEnd('\0');
+        var dateText = ConvertValues.ToAsciiString(bin.ReadBytes(20));
         // convert date-time
         if (DateTime.TryParseExact(dateText, "yyyy-MM-dd HH:mm:ss",
                 new CultureInfo("en-US"), DateTimeStyles.AssumeLocal, out var dateTime)) {
@@ -144,34 +143,34 @@ public class FormatEventExtended : FormatEvent {
         // reserved
         bin.ReadBytes(16);
         // set ids
-        IdName1 = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        Id1     = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        IdName2 = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        Id2     = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        IdName3 = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        Id3     = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        IdName4 = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        Id4     = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        IdName5 = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        Id5     = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        IdName6 = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        Id6     = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+        IdName1 = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        Id1     = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        IdName2 = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        Id2     = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        IdName3 = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        Id3     = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        IdName4 = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        Id4     = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        IdName5 = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        Id5     = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        IdName6 = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        Id6     = ConvertValues.ToAsciiString(bin.ReadBytes(128));
         // check revision.1
         if (minor >= 1) {
             // set job name
-            JobName = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+            JobName = ConvertValues.ToAsciiString(bin.ReadBytes(128));
             // set step name
-            StepName = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+            StepName = ConvertValues.ToAsciiString(bin.ReadBytes(128));
             // set tool name
-            ToolName = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+            ToolName = ConvertValues.ToAsciiString(bin.ReadBytes(128));
             // set ng comment
-            NgComment = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+            NgComment = ConvertValues.ToAsciiString(bin.ReadBytes(128));
         }
 
         // check revision.2
         if (minor >= 2)
             // set job id
-            JobId = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+            JobId = ConvertValues.ToAsciiString(bin.ReadBytes(128));
         // get type of channel 1
         var ch1 = bin.ReadUInt16();
         // check type of channel 1

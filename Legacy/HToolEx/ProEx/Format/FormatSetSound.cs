@@ -42,10 +42,10 @@ public class FormatSetSound {
         // set check sum
         CheckSum = values.Sum(x => x);
         // get revision.0 information
-        OkPath  = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        NgPath  = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        EtcPath = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
-        TapPath = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+        OkPath  = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        NgPath  = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        EtcPath = ConvertValues.ToAsciiString(bin.ReadBytes(128));
+        TapPath = ConvertValues.ToAsciiString(bin.ReadBytes(128));
     }
 
     /// <summary>

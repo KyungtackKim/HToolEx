@@ -1,5 +1,6 @@
 ﻿using System.Text;
 using HToolEx.ProEx.Type;
+using HToolEx.Util;
 using JetBrains.Annotations;
 
 namespace HToolEx.ProEx.FormatJob;
@@ -203,10 +204,10 @@ public sealed class FormatStepFasten : FormatStep {
             // set type
             Type = (JobStepTypes)type;
         // set step name
-        Name = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+        Name = ConvertValues.ToAsciiString(bin.ReadBytes(128));
 
         // set tool name
-        ToolName = Encoding.ASCII.GetString(bin.ReadBytes(36)).TrimEnd('\0');
+        ToolName = ConvertValues.ToAsciiString(bin.ReadBytes(36));
         // set preset
         Preset = bin.ReadInt32();
         // set screw count
@@ -214,7 +215,7 @@ public sealed class FormatStepFasten : FormatStep {
         // set image status
         IsImage = Convert.ToBoolean(bin.ReadInt32());
         // set image path
-        ImagePath = Encoding.ASCII.GetString(bin.ReadBytes(256)).TrimEnd('\0');
+        ImagePath = ConvertValues.ToAsciiString(bin.ReadBytes(256));
 
         // check max screw count
         for (var i = 0; i < MaxScrewCount; i++) {

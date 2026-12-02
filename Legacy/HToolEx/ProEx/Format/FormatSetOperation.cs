@@ -50,7 +50,7 @@ public class FormatSetOperation {
         ScanBarcodeWhileRun         = Convert.ToInt32(bin.ReadByte());
         SkipScrewForReTightFail     = Convert.ToInt32(bin.ReadByte());
         OperationMode               = Convert.ToInt32(bin.ReadByte());
-        JobNameOnBoot               = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+        JobNameOnBoot               = ConvertValues.ToAsciiString(bin.ReadBytes(128));
         SkipWithoutPassword         = Convert.ToInt32(bin.ReadByte());
         BackWithoutPassword         = Convert.ToInt32(bin.ReadByte());
         ResetWithoutPassword        = Convert.ToInt32(bin.ReadByte());
@@ -59,7 +59,7 @@ public class FormatSetOperation {
         AutoRestartWhenFinished     = Convert.ToInt32(bin.ReadByte());
         AutoDataBackup              = Convert.ToInt32(bin.ReadByte());
         BitSocketTray               = Convert.ToInt32(bin.ReadByte());
-        BitSocketToolName           = Encoding.ASCII.GetString(bin.ReadBytes(32)).TrimEnd('\0');
+        BitSocketToolName           = ConvertValues.ToAsciiString(bin.ReadBytes(32));
         LoadHistoryOnBoot           = Convert.ToInt32(bin.ReadByte());
         JobRecovery                 = Convert.ToInt32(bin.ReadByte());
         // check revision.1
@@ -67,7 +67,7 @@ public class FormatSetOperation {
             return;
         // get revision.1 information
         EnableInOutTool        = Convert.ToInt32(bin.ReadByte());
-        InOutToolName          = Encoding.ASCII.GetString(bin.ReadBytes(32)).TrimEnd('\0');
+        InOutToolName          = ConvertValues.ToAsciiString(bin.ReadBytes(32));
         FastenOkPort           = Convert.ToInt32(bin.ReadByte());
         FastenNgPort           = Convert.ToInt32(bin.ReadByte());
         Preset1                = Convert.ToInt32(bin.ReadByte());
@@ -86,7 +86,7 @@ public class FormatSetOperation {
         if (revision < 3)
             return;
         // get revision.3 information
-        InOutTool2.Name         = Encoding.ASCII.GetString(bin.ReadBytes(32)).TrimEnd('\0');
+        InOutTool2.Name         = ConvertValues.ToAsciiString(bin.ReadBytes(32));
         InOutTool2.FastenOk     = Convert.ToInt32(bin.ReadByte());
         InOutTool2.FastenNg     = Convert.ToInt32(bin.ReadByte());
         InOutTool2.Preset1      = Convert.ToInt32(bin.ReadByte());
@@ -94,7 +94,7 @@ public class FormatSetOperation {
         InOutTool2.Preset3      = Convert.ToInt32(bin.ReadByte());
         InOutTool2.Preset4      = Convert.ToInt32(bin.ReadByte());
         InOutTool2.Lock         = Convert.ToInt32(bin.ReadByte());
-        InOutTool3.Name         = Encoding.ASCII.GetString(bin.ReadBytes(32)).TrimEnd('\0');
+        InOutTool3.Name         = ConvertValues.ToAsciiString(bin.ReadBytes(32));
         InOutTool3.FastenOk     = Convert.ToInt32(bin.ReadByte());
         InOutTool3.FastenNg     = Convert.ToInt32(bin.ReadByte());
         InOutTool3.Preset1      = Convert.ToInt32(bin.ReadByte());
@@ -102,7 +102,7 @@ public class FormatSetOperation {
         InOutTool3.Preset3      = Convert.ToInt32(bin.ReadByte());
         InOutTool3.Preset4      = Convert.ToInt32(bin.ReadByte());
         InOutTool3.Lock         = Convert.ToInt32(bin.ReadByte());
-        InOutTool4.Name         = Encoding.ASCII.GetString(bin.ReadBytes(32)).TrimEnd('\0');
+        InOutTool4.Name         = ConvertValues.ToAsciiString(bin.ReadBytes(32));
         InOutTool4.FastenOk     = Convert.ToInt32(bin.ReadByte());
         InOutTool4.FastenNg     = Convert.ToInt32(bin.ReadByte());
         InOutTool4.Preset1      = Convert.ToInt32(bin.ReadByte());
@@ -110,7 +110,7 @@ public class FormatSetOperation {
         InOutTool4.Preset3      = Convert.ToInt32(bin.ReadByte());
         InOutTool4.Preset4      = Convert.ToInt32(bin.ReadByte());
         InOutTool4.Lock         = Convert.ToInt32(bin.ReadByte());
-        InOutTool5.Name         = Encoding.ASCII.GetString(bin.ReadBytes(32)).TrimEnd('\0');
+        InOutTool5.Name         = ConvertValues.ToAsciiString(bin.ReadBytes(32));
         InOutTool5.FastenOk     = Convert.ToInt32(bin.ReadByte());
         InOutTool5.FastenNg     = Convert.ToInt32(bin.ReadByte());
         InOutTool5.Preset1      = Convert.ToInt32(bin.ReadByte());
@@ -118,7 +118,7 @@ public class FormatSetOperation {
         InOutTool5.Preset3      = Convert.ToInt32(bin.ReadByte());
         InOutTool5.Preset4      = Convert.ToInt32(bin.ReadByte());
         InOutTool5.Lock         = Convert.ToInt32(bin.ReadByte());
-        InOutTool6.Name         = Encoding.ASCII.GetString(bin.ReadBytes(32)).TrimEnd('\0');
+        InOutTool6.Name         = ConvertValues.ToAsciiString(bin.ReadBytes(32));
         InOutTool6.FastenOk     = Convert.ToInt32(bin.ReadByte());
         InOutTool6.FastenNg     = Convert.ToInt32(bin.ReadByte());
         InOutTool6.Preset1      = Convert.ToInt32(bin.ReadByte());
@@ -126,7 +126,7 @@ public class FormatSetOperation {
         InOutTool6.Preset3      = Convert.ToInt32(bin.ReadByte());
         InOutTool6.Preset4      = Convert.ToInt32(bin.ReadByte());
         InOutTool6.Lock         = Convert.ToInt32(bin.ReadByte());
-        InOutTool7.Name         = Encoding.ASCII.GetString(bin.ReadBytes(32)).TrimEnd('\0');
+        InOutTool7.Name         = ConvertValues.ToAsciiString(bin.ReadBytes(32));
         InOutTool7.FastenOk     = Convert.ToInt32(bin.ReadByte());
         InOutTool7.FastenNg     = Convert.ToInt32(bin.ReadByte());
         InOutTool7.Preset1      = Convert.ToInt32(bin.ReadByte());
@@ -134,7 +134,7 @@ public class FormatSetOperation {
         InOutTool7.Preset3      = Convert.ToInt32(bin.ReadByte());
         InOutTool7.Preset4      = Convert.ToInt32(bin.ReadByte());
         InOutTool7.Lock         = Convert.ToInt32(bin.ReadByte());
-        InOutTool8.Name         = Encoding.ASCII.GetString(bin.ReadBytes(32)).TrimEnd('\0');
+        InOutTool8.Name         = ConvertValues.ToAsciiString(bin.ReadBytes(32));
         InOutTool8.FastenOk     = Convert.ToInt32(bin.ReadByte());
         InOutTool8.FastenNg     = Convert.ToInt32(bin.ReadByte());
         InOutTool8.Preset1      = Convert.ToInt32(bin.ReadByte());
@@ -163,7 +163,7 @@ public class FormatSetOperation {
             return;
         // get revision.5 information
         DisplayId          = Convert.ToInt32(bin.ReadByte());
-        DeviceNameForJobId = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+        DeviceNameForJobId = ConvertValues.ToAsciiString(bin.ReadBytes(128));
     }
 
     /// <summary>

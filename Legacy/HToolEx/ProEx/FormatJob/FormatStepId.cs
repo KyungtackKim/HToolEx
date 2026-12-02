@@ -1,5 +1,6 @@
 ﻿using System.Text;
 using HToolEx.ProEx.Type;
+using HToolEx.Util;
 using JetBrains.Annotations;
 
 namespace HToolEx.ProEx.FormatJob;
@@ -185,16 +186,16 @@ public sealed class FormatStepId : FormatStep {
             // set type
             Type = (JobStepTypes)type;
         // set step name
-        Name = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+        Name = ConvertValues.ToAsciiString(bin.ReadBytes(128));
 
         // set values
         Id                  = bin.ReadInt32();
         Operation           = bin.ReadInt32();
-        NameOfId            = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+        NameOfId            = ConvertValues.ToAsciiString(bin.ReadBytes(128));
         Length              = bin.ReadInt32();
         LengthOption        = bin.ReadInt32();
-        PositionString      = Encoding.ASCII.GetString(bin.ReadBytes(512)).TrimEnd('\0');
-        Text                = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+        PositionString      = ConvertValues.ToAsciiString(bin.ReadBytes(512));
+        Text                = ConvertValues.ToAsciiString(bin.ReadBytes(128));
         SourceForUsb        = bin.ReadInt32();
         SourceForTool       = bin.ReadInt32();
         SourceForVirtualKey = bin.ReadInt32();

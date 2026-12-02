@@ -139,6 +139,8 @@ public class HCommProEx {
             } else {
                 // set event
                 Session.ReceivedMsg += OnReceivedMsg;
+                // set session lost event (remote host closed the TCP session)
+                Session.ConnectedMsg += OnSessionConnectedMsg;
                 // clear queue
                 MessageQue.Clear();
                 // create process timer
@@ -151,6 +153,15 @@ public class HCommProEx {
                 ProcessTimer.Start();
                 // set connection state
                 CommState = ConnectionStateTypes.Connected;
+                // check the session is still open (a close during the ftp connection or before the
+                // subscription above raises no session event, so it would stay connected forever)
+                if (!Session.IsConnected) {
+                    // release the half-open connection and raise the closed state
+                    Disconnect();
+                    // result
+                    return false;
+                }
+
                 // connection changed event
                 ConnectionState?.Invoke(true);
                 // result
@@ -173,6 +184,8 @@ public class HCommProEx {
     public void Disconnect() {
         // reset event
         Session.ReceivedMsg -= OnReceivedMsg;
+        // reset session lost event first so Session.Disconnect() below cannot re-enter this method
+        Session.ConnectedMsg -= OnSessionConnectedMsg;
         // check process timer
         if (ProcessTimer is { Enabled: true })
             // stop timer
@@ -191,6 +204,23 @@ public class HCommProEx {
         CommState = ConnectionStateTypes.Closed;
         // connection changed event
         ConnectionState?.Invoke(false);
+    }
+
+    /// <summary>
+    ///     Handles the session connection change reported by the TCP layer.
+    ///     When the remote host closes the session (Pro X restart, reboot), the process timer
+    ///     cannot detect it because the write fails before any request goes active.
+    /// </summary>
+    /// <param name="state">session connection state</param>
+    private void OnSessionConnectedMsg(bool state) {
+        // ignore session connected notification
+        if (state)
+            return;
+        // ignore when the connection is not established (already closed or still connecting)
+        if (CommState != ConnectionStateTypes.Connected)
+            return;
+        // close the connection and raise the disconnected event
+        Disconnect();
     }
 
     /// <summary>

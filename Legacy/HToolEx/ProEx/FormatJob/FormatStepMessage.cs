@@ -1,5 +1,6 @@
 ﻿using System.Text;
 using HToolEx.ProEx.Type;
+using HToolEx.Util;
 using JetBrains.Annotations;
 
 namespace HToolEx.ProEx.FormatJob;
@@ -123,14 +124,14 @@ public sealed class FormatStepMessage : FormatStep {
             // set type
             Type = (JobStepTypes)type;
         // set step name
-        Name = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+        Name = ConvertValues.ToAsciiString(bin.ReadBytes(128));
 
         // check message length
         for (var i = 0; i < Message.Length; i++)
             // set message
-            Message[i] = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+            Message[i] = ConvertValues.ToAsciiString(bin.ReadBytes(128));
         // set image file path
-        ImagePath = Encoding.ASCII.GetString(bin.ReadBytes(256)).TrimEnd('\0');
+        ImagePath = ConvertValues.ToAsciiString(bin.ReadBytes(256));
 
         // get message type
         var message = bin.ReadInt32();

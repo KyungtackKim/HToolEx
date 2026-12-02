@@ -1,5 +1,6 @@
 ﻿using System.Text;
 using HToolEx.ProEx.Type;
+using HToolEx.Util;
 using JetBrains.Annotations;
 
 namespace HToolEx.ProEx.FormatJob;
@@ -145,7 +146,7 @@ public sealed class FormatStepDelay : FormatStep {
             // set type
             Type = (JobStepTypes)type;
         // set step name
-        Name = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+        Name = ConvertValues.ToAsciiString(bin.ReadBytes(128));
 
         // get delay type
         var delay = bin.ReadInt32();
@@ -170,11 +171,11 @@ public sealed class FormatStepDelay : FormatStep {
                 // check message length
                 for (var i = 0; i < Message.Length; i++)
                     // set message
-                    Message[i] = Encoding.ASCII.GetString(bin.ReadBytes(128)).TrimEnd('\0');
+                    Message[i] = ConvertValues.ToAsciiString(bin.ReadBytes(128));
                 break;
             case DelayTypes.Barcode:
                 // set code
-                Code = Encoding.ASCII.GetString(bin.ReadBytes(68)).TrimEnd('\0');
+                Code = ConvertValues.ToAsciiString(bin.ReadBytes(68));
                 // set mask status
                 IsMask = Convert.ToBoolean(bin.ReadInt32());
                 // set mask high
