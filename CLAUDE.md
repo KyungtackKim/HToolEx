@@ -55,7 +55,7 @@ HTool.sln
 ├── Tester/                   # xUnit 테스트 프로젝트 (HTool.Core, HTool.Format, HTool 대상)
 ├── ToolSample/               # WPF 데모 앱 (.NET 10.0, CommunityToolkit.Mvvm + LiveChartsCore)
 └── Legacy/
-    ├── HToolEx/              # PRO X 장비 지원, ParaMon 4에서 사용 중 (v1.1.30, 레거시 전환 예정)
+    ├── HToolEx/              # PRO X 장비 지원, ParaMon 4에서 사용 중 (v1.1.31, 레거시 전환 예정)
     ├── HToolLegacy/          # HTool v1 아카이브 (신규 개발 금지)
     ├── HComm/                # 구버전 한타스 툴 지원 (.NET Standard 2.0, legacy)
     └── HCommEz/              # 구버전 한타스 토크미터 지원 (.NET Standard 2.0, legacy)
@@ -317,6 +317,8 @@ Categories: Packet, Connection, Pipeline, KeepAlive, Pro, Ftp, Error
 
 **장비 문자열 필드**: PRO X 펌웨어는 고정 길이 ASCII 필드(Job·Step 이름, 도구 이름, 이미지 경로 등)를 이름 변경할 때 새 값과 NUL만 쓰고 이전 값의 뒷부분을 남긴다(예: `"A\0B"`). 따라서 문자열은 **첫 NUL에서 잘라** 읽는다. `TrimEnd('\0')`처럼 끝의 NUL만 지우면 잔여 바이트가 이름에 남고, 그 이름으로 만든 FTP 경로를 장비가 NUL에서 잘라 확장자 없는 파일이 생긴다(HANTAS SHARE #89771).
 - Legacy/HToolEx: `ConvertValues.ToAsciiString(bin.ReadBytes(n))` 사용 (1.1.30에서 전체 적용)
+
+**Mountz 모델명**: BMT40의 Mountz 이름은 **EPT60**(확정). MountzCom은 `ModelTypesMountz`의 Description으로 MOUNTZ XML의 모델(`ept60:` 접두어, least 항목)을 찾으므로 XML 표기와 Description이 같아야 한다. HToolEx `ModelTypesMountz.Ept60`(1.1.31), HTool v2 `ModelNames`, HToolLegacy 모두 EPT60.
 - HTool v2: `TextFormat.DecodeAscii`, `BinarySpanReader.ReadAsciiString`, `HTool.Format/Pro/Job`의 `TrimEnd('\0')`가 아직 끝의 NUL만 제거한다 — 알려진 미수정 문제
 
 ## Development Workflow

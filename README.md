@@ -75,7 +75,7 @@ HTool.sln
 ├── ToolRunner/         # WPF tool runner app (.NET 10.0)
 │
 └── Legacy/
-    ├── HToolEx/        # ParaMon-Pro X library used by ParaMon 4 (v1.1.30)
+    ├── HToolEx/        # ParaMon-Pro X library used by ParaMon 4 (v1.1.31)
     │   ├── Device/     # Extended device implementations
     │   ├── ProEx/      # Professional Extended features
     │   │   ├── Manager/    # ToolManager, SessionManager, FtpManager
@@ -979,7 +979,8 @@ Contributions to improve the project are welcome!
 - v1.1.28: last v1 release, archived as Legacy/HToolLegacy
 
 ### HToolEx
-- **v1.1.30** (current): Device text fields are cut at the first NUL, so bytes an older name left after it no longer stay in job, step, event and setting names
+- **v1.1.31** (current): Mountz BMT40 model renamed EPT40 -> EPT60 (`ModelTypesMountz.Ept60`) to match the MOUNTZ XML
+- v1.1.30: Device text fields are cut at the first NUL, so bytes an older name left after it no longer stay in job, step, event and setting names
 
 ### HToolEz
 - **v0.0.20** (current): EZTorQ-III library

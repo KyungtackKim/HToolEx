@@ -32,7 +32,7 @@ public static class ModelNames {
             [Model.Bmt]   = "EPT",
             [Model.Bpt]   = "BPT",
             [Model.Mdt40] = "ECT40",
-            [Model.Bmt40] = "EPT40",
+            [Model.Bmt40] = "EPT60",
             [Model.Et]    = "ETM",
             [Model.Bt]    = "BTM",
             // no OEM rename is published for the automation models yet, so the Hantas names are reused
