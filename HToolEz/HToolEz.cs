@@ -139,6 +139,8 @@ public class HToolEz : IDisposable {
         try {
             // reset the information
             CalInfo = null;
+            // reset the settings (filled once per connection, a reconnected device may differ)
+            SetInfo = null;
             // reset the state
             Body           = BodyTypes.Integrated;
             _hasFirstValue = false;
@@ -156,9 +158,12 @@ public class HToolEz : IDisposable {
             Device.ReceivedTorque += OnDeviceReceivedTorque;
             // start process timer
             ProcessTimer.Start();
-            // request the calibration data
-            SendCommandAsync(DeviceCommandTypes.ReqSetData, DeviceHelper.CreateReqSetPacket(), token: token);
+            // request the calibration data first: it switches to control (calibration) mode, the only mode whose
+            // receiver parses binary responses (operation mode keeps only torque frames)
             SendCommandAsync(DeviceCommandTypes.ReqCalData, DeviceHelper.CreateReqCalPacket(), token: token);
+            // request the setting data while still in control mode (the terminate queued on the first response
+            // follows it, so RES_SETTING_DATA arrives before the return to operation mode)
+            SendCommandAsync(DeviceCommandTypes.ReqSetData, DeviceHelper.CreateReqSetPacket(), token: token);
             // result
             return Task.FromResult(true);
         } catch (Exception ex) {
